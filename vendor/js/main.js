@@ -5,7 +5,7 @@ const weatherDetails = document.querySelector('.weather-details');
 const error404 = document.querySelector('.not-found');
 
 search.addEventListener('click', () => {
-    const APIKey = 'YOUR_OPENWEATHERMAP_API_KEY';
+    const APIKey = '103cf4e8d14514c887e83480938f98be';
     const city = document.querySelector('.search-box input').value;
 
     if (city == '')
