@@ -2,9 +2,9 @@
 
 A weather card for any city: temperature, description, humidity and wind, with an icon that matches the conditions.
 
-![Weather app showing Cairo at 17 degrees with a clear sky, 45 percent humidity and 5 km per hour wind](images/demo.png)
+![The weather app page: a Cairo weather card showing 17 degrees, clear sky, 45 percent humidity and 5 km per hour wind, centered on a yellow and blue background](images/demo-full.png)
 
-That picture is the app running with a real OpenWeatherMap response, captured and committed as `images/demo.png`, because the live version needed an API key in client-side JavaScript. See [Why the page shows a picture](#why-the-page-shows-a-picture).
+That picture is the app running with a real OpenWeatherMap response, captured and committed as `images/demo-full.png`, because the live version needed an API key in client-side JavaScript. See [Why the page shows a picture](#why-the-page-shows-a-picture).
 
 ## What the app does
 
@@ -23,7 +23,8 @@ HTML, CSS and vanilla JavaScript, no build step and no framework. Data came from
 ```
 index.html              the page, showing the captured card
 assets/css/style.css    layout, the glass card, the responsive rules
-images/demo.png         the screenshot above
+images/demo-full.png    the screenshot above, the whole page
+images/demo.png         the card on its own, the picture the page itself shows
 images/*.png            the weather icons and the not-found art
 images/background.jpg   the page background
 ```
