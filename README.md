@@ -2,9 +2,9 @@
 
 A weather card for any city: temperature, description, humidity and wind, with an icon that matches the conditions.
 
-**Demo:** https://amrahmed111.github.io/Weather/
+![Weather app showing Cairo at 17 degrees with a clear sky, 45 percent humidity and 5 km per hour wind](images/demo.png)
 
-The demo is a screenshot. The card you see there is the app running with a real OpenWeatherMap response, captured and committed as `images/demo.png`, because the live version needed an API key in client-side JavaScript. See [Why the demo is a picture](#why-the-demo-is-a-picture).
+That picture is the app running with a real OpenWeatherMap response, captured and committed as `images/demo.png`, because the live version needed an API key in client-side JavaScript. See [Why the page shows a picture](#why-the-page-shows-a-picture).
 
 ## What the app does
 
@@ -23,7 +23,7 @@ HTML, CSS and vanilla JavaScript, no build step and no framework. Data came from
 ```
 index.html              the page, showing the captured card
 assets/css/style.css    layout, the glass card, the responsive rules
-images/demo.png         the screenshot the demo shows
+images/demo.png         the screenshot above
 images/*.png            the weather icons and the not-found art
 images/background.jpg   the page background
 ```
@@ -36,13 +36,13 @@ cd Weather
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`. The page is static, so it looks the same as the deployed demo.
+Open `http://localhost:8000`. The page is static, so it looks the same as the picture above.
 
-## Why the demo is a picture
+## Why the page shows a picture
 
 A page that calls OpenWeatherMap from the browser has to carry the API key in the JavaScript it ships, which means anyone can read it and spend the account's quota. That is what happened here: the key was published with the page.
 
-Rather than rotate a key that would be published again on the next deploy, the live call was removed and the deployed page shows a captured screenshot of the finished app. Nothing in the repository or on the deployed site calls the API or contains a key.
+Rather than rotate a key that would be published again on the next deploy, the live call was removed and the page shows a captured screenshot of the finished app. Nothing in the repository calls the API or contains a key.
 
 If you want this running live, the key has to stay server side. The shape of it:
 
