@@ -27,10 +27,10 @@ python3 -m http.server 8000
 Open `http://localhost:8000`, then edit the API key in `vendor/js/main.js`:
 
 ```js
-const APIKey = 'YOUR_OPENWEATHERMAP_KEY';
+const APIKey = 'YOUR_OPENWEATHERMAP_API_KEY';
 ```
 
-Get a free key at https://openweathermap.org/api. **Do not commit the real key**; the version currently in the repo is a public one and should be rotated.
+Get a free key at https://openweathermap.org/api. **Do not commit the real key.**
 
 ## What it demonstrates
 
