@@ -1,25 +1,37 @@
-# Weather App
+# Weather app
 
-A modern, responsive weather application that provides real-time weather information for any location worldwide.
+Search any city and get its current conditions: temperature, description, humidity and wind, with an icon that matches the weather.
+
+**Demo:** https://amrahmed111.github.io/Weather/
 
 ## Features
 
-- **Real-time Weather Data**: Get current weather conditions for any city
-- **Beautiful UI**: Clean and modern interface with intuitive design
-- **Weather Details**: Display temperature, weather condition, humidity, and wind speed
-- **Location Search**: Easy search functionality to find weather by city name
-- **Error Handling**: User-friendly error messages for invalid locations
-- **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Weather Icons**: Visual representation of weather conditions
+- City search box, results load without a page reload
+- Temperature in Celsius, weather description, humidity and wind speed
+- Weather icons for clear, rain, snow, clouds, mist and haze
+- A dedicated "not found" state for an unknown city
+- Responsive layout
 
-## Technologies Used
+## Stack
 
-- **HTML5** - Semantic markup and structure
-- **CSS3** - Modern styling with flexbox and responsive design
-- **JavaScript** - API integration and dynamic content
-- **Weather API** - Real-time weather data (implementation details in main.js)
-- **Google Fonts** - Poppins and Open Sans typography
-- **Bootstrap Icons** - Beautiful icon set for UI elements
+HTML, CSS and vanilla JavaScript. Data comes from the OpenWeatherMap current weather endpoint (`/data/2.5/weather`, metric units). Bootstrap Icons for the UI icons.
 
-## 🚀 Demo
-https://amrahmed111.github.io/Weather/
+## Run locally
+
+```bash
+git clone https://github.com/AmrAhmed111/Weather.git
+cd Weather
+python3 -m http.server 8000
+```
+
+Open `http://localhost:8000`, then edit the API key in `vendor/js/main.js`:
+
+```js
+const APIKey = 'YOUR_OPENWEATHERMAP_KEY';
+```
+
+Get a free key at https://openweathermap.org/api. **Do not commit the real key**; the version currently in the repo is a public one and should be rotated.
+
+## What it demonstrates
+
+Fetching and rendering a third party JSON API, handling its error codes, and swapping UI state based on the response.
