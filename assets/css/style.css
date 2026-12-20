@@ -177,3 +177,16 @@ body {
 .not-found img {
     width: 65%;
 }
+/* Static demo: the live widget was replaced by a screenshot of the finished app */
+.demo-shot {
+    width: 400px;
+    max-width: calc(100vw - 32px);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+.demo-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

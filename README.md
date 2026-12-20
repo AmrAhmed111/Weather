@@ -1,20 +1,32 @@
 # Weather app
 
-Search any city and get its current conditions: temperature, description, humidity and wind, with an icon that matches the weather.
+A weather card for any city: temperature, description, humidity and wind, with an icon that matches the conditions.
 
 **Demo:** https://amrahmed111.github.io/Weather/
 
-## Features
+The demo is a screenshot. The card you see there is the app running with a real OpenWeatherMap response, captured and committed as `images/demo.png`, because the live version needed an API key in client-side JavaScript. See [Why the demo is a picture](#why-the-demo-is-a-picture).
 
-- City search box, results load without a page reload
+## What the app does
+
+- Search box for a city, results load without a page reload
 - Temperature in Celsius, weather description, humidity and wind speed
-- Weather icons for clear, rain, snow, clouds, mist and haze
-- A dedicated "not found" state for an unknown city
-- Responsive layout
+- Icons for clear, rain, snow, clouds, mist and haze
+- A "not found" state for a city the API does not know
+- One glass card over a full-page background photo, centered on any screen
 
 ## Stack
 
-HTML, CSS and vanilla JavaScript. Data comes from the OpenWeatherMap current weather endpoint (`/data/2.5/weather`, metric units). Bootstrap Icons for the UI icons.
+HTML, CSS and vanilla JavaScript, no build step and no framework. Data came from the OpenWeatherMap current weather endpoint (`/data/2.5/weather`, metric units). Bootstrap Icons for the UI icons.
+
+## What is in the repo
+
+```
+index.html              the page, showing the captured card
+assets/css/style.css    layout, the glass card, the responsive rules
+images/demo.png         the screenshot the demo shows
+images/*.png            the weather icons and the not-found art
+images/background.jpg   the page background
+```
 
 ## Run locally
 
@@ -24,14 +36,20 @@ cd Weather
 python3 -m http.server 8000
 ```
 
-Open `http://localhost:8000`, then edit the API key in `vendor/js/main.js`:
+Open `http://localhost:8000`. The page is static, so it looks the same as the deployed demo.
 
-```js
-const APIKey = 'YOUR_OPENWEATHERMAP_API_KEY';
-```
+## Why the demo is a picture
 
-Get a free key at https://openweathermap.org/api. **Do not commit the real key.**
+A page that calls OpenWeatherMap from the browser has to carry the API key in the JavaScript it ships, which means anyone can read it and spend the account's quota. That is what happened here: the key was published with the page.
+
+Rather than rotate a key that would be published again on the next deploy, the live call was removed and the deployed page shows a captured screenshot of the finished app. Nothing in the repository or on the deployed site calls the API or contains a key.
+
+If you want this running live, the key has to stay server side. The shape of it:
+
+1. A tiny endpoint on a server or edge function that holds the key, takes a city name and returns the OpenWeatherMap JSON.
+2. The page calls that endpoint instead of `api.openweathermap.org`.
+3. The search box and the render code come back, and the screenshot goes away.
 
 ## What it demonstrates
 
-Fetching and rendering a third party JSON API, handling its error codes, and swapping UI state based on the response.
+Layout and state work with plain CSS and JavaScript, and a judgement call about where a secret can live: the version that worked in the browser was the version that could not keep a key private.
